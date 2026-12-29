@@ -12,6 +12,12 @@ class Node {
 
 public class BinaryTreeOperations {
 
+    // Find the Levels of the Binary Tree
+    public static int levels(Node root){
+        if(root==null) return 0;
+        return 1 + Math.max(levels(root.left), levels(root.right));
+    }
+
     // Find the minimum element in a Binary Tree
     public static int findMin(Node root) {
         if (root == null) {
@@ -96,5 +102,6 @@ public class BinaryTreeOperations {
         System.out.println("Sum        : " + findSum(root));
         System.out.println("Maximum    : " + findMax(root));
         System.out.println("Minimum    : " + findMin(root));
+        System.out.println("Level      : " + levels(root));
     }
 }
